@@ -255,35 +255,51 @@ X with GTK2 and SDL
 </summary><div>
 
 #### Install tools
-1. Install the following packages:
 
-- Debian/Ubuntu/Linux Mint
-```
-sudo apt install git cmake ninja-build nasm build-essential libx11-dev libglib2.0-dev libgtk2.0-dev libsdl2-dev libsdl2-mixer-dev libsdl2-ttf-dev libsdl1.2-dev libsdl-mixer1.2-dev libsdl-ttf2.0-dev  libusb-1.0-0-dev libfreetype-dev libfontconfig1-dev libssl-dev
+Install the following packages:
+
+##### Debian/Ubuntu/Linux Mint
+
+```sh
+sudo apt install git cmake ninja-build nasm build-essential \
+libx11-dev libglib2.0-dev libgtk2.0-dev libsdl2-dev \
+libsdl2-mixer-dev libsdl2-ttf-dev libsdl1.2-dev libsdl-mixer1.2-dev \
+libsdl-ttf2.0-dev libusb-1.0-0-dev libfreetype-dev libfontconfig1-dev libssl-dev \
+libwxgtkX.Y-dev wx-common
 ```
 
-- Fedora
-```
+*Note:* The `X.Y` for `libwxgtk` stands for the latest available version number.
+
+##### Fedora
+
+```sh
 sudo dnf group install "development-tools"
-sudo dnf install gcc-c++ cmake ninja-build nasm /usr/lib64/libusb.so SDL-devel SDL_mixer-devel SDL_ttf-devel SDL2-devel SDL2_mixer-devel SDL2_ttf-devel gtk2-devel libX11-devel fontconfig-devel freetype-devel
+sudo dnf install gcc-c++ cmake ninja-build nasm \
+/usr/lib64/libusb.so SDL-devel SDL_mixer-devel \
+SDL_ttf-devel SDL2-devel SDL2_mixer-devel SDL2_ttf-devel \
+gtk2-devel libX11-devel fontconfig-devel freetype-devel wxWidgets-devel
 ```
 
 #### Build
-1. Change directory to NP2kai.
-```
+
+First, enter the main directory with
+
+```sh
 cd NP2kai
 ```
-2. Create the build directory, and step into it.
+
+Next, generate the makefile
+and create the `build/` directory.
+
+```sh
+cmake -S . -B build
 ```
-mkdir build
+
+Finally, enter the `build/` directory,
+and compile the project
+
+```sh
 cd build
-```
-3. Generate the makefile.
-```
-cmake .. -D BUILD_X=ON
-```
-4. Make.
-```
 make -j
 ```
 
